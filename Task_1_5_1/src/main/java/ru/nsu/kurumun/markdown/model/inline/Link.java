@@ -1,4 +1,7 @@
-package ru.nsu.kurumun.markdown.model;
+package ru.nsu.kurumun.markdown.model.inline;
+
+import ru.nsu.kurumun.markdown.model.Element;
+import ru.nsu.kurumun.markdown.util.MarkdownSyntax;
 
 public final class Link extends Element {
     private final String label;

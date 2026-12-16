@@ -1,6 +1,8 @@
-package ru.nsu.kurumun.markdown.model;
+package ru.nsu.kurumun.markdown.model.block;
 
 import java.util.Objects;
+import ru.nsu.kurumun.markdown.model.Element;
+import ru.nsu.kurumun.markdown.model.inline.Text;
 
 public final class Quote extends Element {
     private final Element content;

@@ -2,16 +2,17 @@ package ru.nsu.kurumun.markdown;
 
 import java.util.List;
 import java.util.StringJoiner;
-import ru.nsu.kurumun.markdown.model.CodeBlock;
 import ru.nsu.kurumun.markdown.model.Element;
-import ru.nsu.kurumun.markdown.model.Heading;
-import ru.nsu.kurumun.markdown.model.Image;
-import ru.nsu.kurumun.markdown.model.Link;
-import ru.nsu.kurumun.markdown.model.MarkdownList;
-import ru.nsu.kurumun.markdown.model.Quote;
-import ru.nsu.kurumun.markdown.model.Table;
-import ru.nsu.kurumun.markdown.model.Task;
-import ru.nsu.kurumun.markdown.model.Text;
+import ru.nsu.kurumun.markdown.model.block.CodeBlock;
+import ru.nsu.kurumun.markdown.model.block.Heading;
+import ru.nsu.kurumun.markdown.model.block.ListType;
+import ru.nsu.kurumun.markdown.model.block.MarkdownList;
+import ru.nsu.kurumun.markdown.model.block.Quote;
+import ru.nsu.kurumun.markdown.model.block.Table;
+import ru.nsu.kurumun.markdown.model.block.Task;
+import ru.nsu.kurumun.markdown.model.inline.Image;
+import ru.nsu.kurumun.markdown.model.inline.Link;
+import ru.nsu.kurumun.markdown.model.inline.Text;
 
 public class Main {
     public static void main(String[] args) {
@@ -27,7 +28,7 @@ public class Main {
         List<Element> elements = List.of(
                 new Heading(1, "Генератор Markdown"),
                 new Text("Пример документа"),
-                new MarkdownList(MarkdownList.Type.UNORDERED, List.of(
+                new MarkdownList(ListType.UNORDERED, List.of(
                         new Text.Bold("Жирный текст"),
                         new Text.Italic("Курсив"),
                         new Text.Strike("Зачёркнутый текст"),
@@ -35,7 +36,7 @@ public class Main {
                 new Quote("Первая строка цитаты\nВторая строка цитаты"),
                 new Link("GitHub", "https://github.com"),
                 new Image("Схема", "images/example.png"),
-                new MarkdownList(MarkdownList.Type.ORDERED,
+                new MarkdownList(ListType.ORDERED,
                         List.of(new Task("Собрать документ", true),
                                 new Task("Сохранить Markdown", false))),
                 table,

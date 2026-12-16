@@ -1,4 +1,6 @@
-package ru.nsu.kurumun.markdown.model;
+package ru.nsu.kurumun.markdown.model.inline;
+
+import ru.nsu.kurumun.markdown.model.Element;
 
 public final class Image extends Element {
     private final Link link;

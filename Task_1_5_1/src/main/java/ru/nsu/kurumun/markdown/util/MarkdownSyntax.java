@@ -1,22 +1,22 @@
-package ru.nsu.kurumun.markdown.model;
+package ru.nsu.kurumun.markdown.util;
 
 import java.util.Objects;
 
-final class MarkdownSyntax {
+public final class MarkdownSyntax {
     private static final String SPECIAL_CHARACTERS = "\\`*_[]<>~&#";
 
     private MarkdownSyntax() {
     }
 
-    static String normalizeLines(String value) {
+    public static String normalizeLines(String value) {
         return Objects.requireNonNull(value).replace("\r\n", "\n").replace('\r', '\n');
     }
 
-    static String singleLine(String value) {
+    public static String singleLine(String value) {
         return normalizeLines(value).replace('\n', ' ');
     }
 
-    static String escapeText(String value) {
+    public static String escapeText(String value) {
         StringBuilder result = new StringBuilder();
         for (int index = 0; index < value.length(); index++) {
             char character = value.charAt(index);
@@ -30,7 +30,7 @@ final class MarkdownSyntax {
                 .replaceAll("(?m)^([ \\t]*\\d+)([.)])(?=[ \\t])", "$1\\\\$2");
     }
 
-    static String linkDestination(String value) {
+    public static String linkDestination(String value) {
         String url = normalizeLines(value);
         if (url.indexOf('\n') >= 0) {
             throw new IllegalArgumentException("Ссылка должна занимать одну строку");
@@ -44,7 +44,7 @@ final class MarkdownSyntax {
         return escaped.replace("(", "\\(").replace(")", "\\)");
     }
 
-    static String codeDelimiter(String code, int minimumLength) {
+    public static String codeDelimiter(String code, int minimumLength) {
         int longest = 0;
         int current = 0;
         for (int index = 0; index < code.length(); index++) {

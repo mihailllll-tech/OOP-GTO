@@ -1,4 +1,7 @@
-package ru.nsu.kurumun.markdown.model;
+package ru.nsu.kurumun.markdown.model.block;
+
+import ru.nsu.kurumun.markdown.model.Element;
+import ru.nsu.kurumun.markdown.model.inline.Text;
 
 public final class Task extends Element {
     private final Text text;

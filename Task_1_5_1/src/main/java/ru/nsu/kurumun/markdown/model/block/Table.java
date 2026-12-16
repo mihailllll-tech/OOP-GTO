@@ -1,9 +1,12 @@
-package ru.nsu.kurumun.markdown.model;
+package ru.nsu.kurumun.markdown.model.block;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.StringJoiner;
+import ru.nsu.kurumun.markdown.model.Element;
+import ru.nsu.kurumun.markdown.model.inline.Text;
+import ru.nsu.kurumun.markdown.util.MarkdownSyntax;
 
 public final class Table extends Element {
     public enum Alignment {

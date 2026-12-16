@@ -1,4 +1,8 @@
-package ru.nsu.kurumun.markdown.model;
+package ru.nsu.kurumun.markdown.model.block;
+
+import ru.nsu.kurumun.markdown.model.Element;
+import ru.nsu.kurumun.markdown.model.inline.Text;
+import ru.nsu.kurumun.markdown.util.MarkdownSyntax;
 
 public final class Heading extends Element {
     private static final int MAX_LEVEL = 6;

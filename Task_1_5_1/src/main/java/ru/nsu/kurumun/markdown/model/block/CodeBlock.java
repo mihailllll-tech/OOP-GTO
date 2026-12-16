@@ -1,4 +1,7 @@
-package ru.nsu.kurumun.markdown.model;
+package ru.nsu.kurumun.markdown.model.block;
+
+import ru.nsu.kurumun.markdown.model.Element;
+import ru.nsu.kurumun.markdown.util.MarkdownSyntax;
 
 public final class CodeBlock extends Element {
     private static final int MIN_FENCE_LENGTH = 3;
